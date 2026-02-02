@@ -6,19 +6,31 @@ public class LastYear extends Scene {
 
   // Variables
   private String[] pictures;
+   // Captions that appear on each image
   private String[] captions = {
     "Clash Royale", 
     "Crypto.Com",
     "Pokemon Go Grind",
     "Favorite Food",
   };
+
+    // Constant sample rate used for audio processing
+
   public static final int SAMPLE_RATE = 44100; // for audioClip
   
-  // Constructors
+  /**
+   * Default constructor
+   * Preconditions: pictures.txt must exist
+   * Postconditions: Initializes pictures array from file
+   */
   public LastYear() {
     pictures = FileReader.toStringArray("pictures.txt");
   }
-
+  /**
+   * Overloaded constructor
+   * Preconditions: pictures array must not be null
+   * Postconditions: Sets instance pictures to provided array
+   */
   public LastYear(String[] pictures) {
     this.pictures = pictures;
   }
@@ -39,7 +51,11 @@ public class LastYear extends Scene {
     drawEndScreen();
   }
 
-  // Creates Title captions
+  /**
+   * Draws the title screen text
+   * Preconditions: None
+   * Postconditions: Displays title text on a white background
+   */
   public void drawTitleScreen() {
     setTitleScreenStyle();
     clear("white");
@@ -47,9 +63,11 @@ public class LastYear extends Scene {
     drawText("from", 140, 225);
     drawText("My 2025", 100, 275);
   }
-/*
-Creates Image with captions on the bottom
-*/
+  /**
+   * Displays each image with its matching caption
+   * Preconditions: pictures and captions arrays must be same length
+   * Postconditions: Each image is shown with text and a pause
+   */
   public void drawImagesWithCaptions() {
     setCaptionStyle();
     for (int index = 0; index < pictures.length; index++) {
@@ -58,13 +76,21 @@ Creates Image with captions on the bottom
       pause(2.0);
     }
   }
-//creates end screen
+  /**
+   * Displays the ending screen
+   * Preconditions: None
+   * Postconditions: Shows transition text for next scene
+   */
   public void drawEndScreen() {
     setEndScreenStyle();
     clear("black");
     drawText("2026->", 150, 175);
   }
-// sets the end screen color
+  /**
+   * Sets font and color for title screen
+   * Preconditions: None
+   * Postconditions: Text style is updated
+   */
   public void setTitleScreenStyle() {
     setTextHeight(50);
     setTextColor("green");

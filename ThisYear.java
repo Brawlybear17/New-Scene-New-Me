@@ -6,6 +6,7 @@ public class ThisYear extends Scene {
 
   // Variables
   private String[] pictures;
+   // Captions that appear on each image
   private String[] captions = {
     "Good Grades", 
     "More Sports",
@@ -16,11 +17,20 @@ public class ThisYear extends Scene {
   };
   public static final int SAMPLE_RATE = 44100; // for audioClip
   
-  // Constructors
+   
+  /**
+   * Default constructor
+   * Preconditions: pictures.txt must exist
+   * Postconditions: Initializes pictures array from file
+   */
   public ThisYear() {
     pictures = FileReader.toStringArray("pictures2.txt");
   }
-
+  /**
+   * Overloaded constructor
+   * Preconditions: pictures array must not be null
+   * Postconditions: Sets instance pictures to provided array
+   */
   public ThisYear(String[] pictures) {
     this.pictures = pictures;
   }
@@ -40,7 +50,11 @@ public class ThisYear extends Scene {
     // End Screen
     drawEndScreen();
   }
-// creates title screen
+  /**
+   * Draws the title screen text
+   * Preconditions: None
+   * Postconditions: Displays title text on a white background
+   */
   public void drawTitleScreen() {
     setTitleScreenStyle();
     clear("white");
@@ -48,7 +62,11 @@ public class ThisYear extends Scene {
     drawText("for", 140, 225);
     drawText("My 2026", 100, 275);
   }
-// creates all images with captions at the bottom
+  /**
+   * Displays each image with its matching caption
+   * Preconditions: pictures and captions arrays must be same length
+   * Postconditions: Each image is shown with text and a pause
+   */
   public void drawImagesWithCaptions() {
     setCaptionStyle();
     for (int index = 0; index < pictures.length; index++) {
@@ -57,7 +75,11 @@ public class ThisYear extends Scene {
       pause(2.0);
     }
   }
-//creates endscreen
+ /**
+   * Displays the ending screen
+   * Preconditions: None
+   * Postconditions: Shows transition text for next scene
+   */
   public void drawEndScreen() {
     setEndScreenStyle();
     clear("black");
